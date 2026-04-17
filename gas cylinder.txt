@@ -1,0 +1,100 @@
+package studentproject;
+import java.util.*; 
+import java.util.Scanner;
+
+class GasCylinder {
+    private int capacity;
+    private int currentLevel;
+
+    public GasCylinder(int capacity, int currentLevel) {
+        this.capacity = capacity;
+        this.currentLevel = currentLevel;
+    }
+
+    public void useGas(int amount) {
+        if (amount <= currentLevel) {
+            currentLevel = currentLevel - amount;
+            System.out.println(amount + " units of gas used successfully.");
+        } else {
+            System.out.println("Not enough gas available.");
+        }
+    }
+
+    public void refillCylinder() {
+        currentLevel = capacity;
+        System.out.println("Cylinder refilled successfully.");
+    }
+
+    public void displayStatus() {
+        System.out.println("\n=== Kitchen Gas Status ===");
+        System.out.println("Gas Remaining: " + currentLevel + " units");
+
+        double percentage = (currentLevel * 100.0) / capacity;
+
+        if (percentage > 50) {
+            System.out.println("Cooking Status: Ready for Cooking");
+        } else if (percentage > 20) {
+            System.out.println("Cooking Status: Limited Usage");
+        } else {
+            System.out.println("Cooking Status: Refill Needed");
+            System.out.println("Alert: Please book a gas refill.");
+        }
+    }
+}
+
+public class cylinder {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter cylinder capacity (in units): ");
+        int capacity = sc.nextInt();
+
+        System.out.print("Enter current gas level (in units): ");
+        int currentLevel = sc.nextInt();
+
+        if (currentLevel > capacity) {
+            System.out.println("Current gas level cannot be more than capacity.");
+            return;
+        }
+
+        GasCylinder cylinder = new GasCylinder(capacity, currentLevel);
+
+        int choice;
+
+        do {
+            System.out.println("\n--- Smart Gas Cylinder Menu ---");
+            System.out.println("1. Use Gas");
+            System.out.println("2. Refill Cylinder");
+            System.out.println("3. Display Gas Status");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter amount of gas used: ");
+                    int amount = sc.nextInt();
+                    cylinder.useGas(amount);
+                    break;
+
+                case 2:
+                    cylinder.refillCylinder();
+                    break;
+
+                case 3:
+                    cylinder.displayStatus();
+                    break;
+
+                case 4:
+                    System.out.println("Exiting program");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+
+        } while (choice != 4);
+
+      
+    }
+}
